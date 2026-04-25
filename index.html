@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RunIt | On-Demand Errands</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div>
+              <p class="eyebrow">Errands on demand</p>
+              <h1>RunIt</h1>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button" data-panel-target="customer-panel">Customer</button>
+            <button class="ghost-button" data-panel-target="driver-panel">Runner</button>
+          </div>
+        </nav>
+
+        <section class="hero-copy">
+          <div class="copy-block">
+            <p class="kicker">Customer + Driver Experience</p>
+            <h2>Uber-style errand running built for everyday life.</h2>
+            <p class="lede">
+              Book groceries, pharmacy pickups, returns, and local tasks in minutes.
+              Track your runner live while drivers manage offers, routes, payouts, and task checklists.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" data-panel-target="customer-panel">Book an errand</button>
+              <button class="secondary-button" data-panel-target="driver-panel">Open runner console</button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <article>
+              <span>Live requests</span>
+              <strong id="live-request-count">3</strong>
+            </article>
+            <article>
+              <span>Average ETA</span>
+              <strong id="average-eta">11 min</strong>
+            </article>
+            <article>
+              <span>Runner earnings</span>
+              <strong id="driver-earnings">$126.75</strong>
+            </article>
+          </div>
+        </section>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel customer-panel" id="customer-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Customer</p>
+              <h3>Book and track your errand</h3>
+            </div>
+            <span class="status-pill online">Runner nearby</span>
+          </div>
+
+          <div class="panel-grid customer-grid">
+            <article class="phone-frame">
+              <div class="phone-header">
+                <span>9:41</span>
+                <span class="dots" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+              </div>
+              <div class="phone-body">
+                <div>
+                  <p class="muted">Good morning,</p>
+                  <h4>Avery</h4>
+                </div>
+                <div class="category-list" id="category-list"></div>
+                <article class="current-order-card">
+                  <div class="mini-heading">
+                    <span>My current order</span>
+                    <button class="link-button" data-panel-target="customer-tracker">View</button>
+                  </div>
+                  <strong id="mini-order-title">Runner is on the way</strong>
+                  <p id="mini-order-subtitle">Arriving in 8 min</p>
+                  <div class="progress-track">
+                    <span class="active"></span>
+                    <span class="active"></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </article>
+              </div>
+            </article>
+
+            <section class="customer-booking">
+              <div class="card">
+                <div class="mini-heading">
+                  <span>Create a new errand</span>
+                  <span class="badge">Instant dispatch</span>
+                </div>
+                <form id="booking-form" class="booking-form">
+                  <label>
+                    Category
+                    <select id="category" name="category"></select>
+                  </label>
+                  <label>
+                    Pickup
+                    <input id="pickup" name="pickup" type="text" value="123 Oak Street" required />
+                  </label>
+                  <label>
+                    Drop-off
+                    <input id="dropoff" name="dropoff" type="text" value="456 Pine Street" required />
+                  </label>
+                  <label>
+                    Shopping list or errand details
+                    <textarea id="items" name="items" rows="4">Milk, bananas, sourdough bread</textarea>
+                  </label>
+                  <label>
+                    Helpful note
+                    <input id="note" name="note" type="text" value="Gate code 1942. Please text on arrival." />
+                  </label>
+                  <div class="estimate-card">
+                    <div>
+                      <p class="muted">Estimated total</p>
+                      <strong id="estimated-price">$28.45</strong>
+                    </div>
+                    <div>
+                      <p class="muted">ETA</p>
+                      <strong id="estimated-eta">18 min</strong>
+                    </div>
+                  </div>
+                  <button class="primary-button" type="submit">Review and confirm</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="customer-tracker" id="customer-tracker">
+              <div class="card map-card">
+                <div class="mini-heading">
+                  <span>Live route</span>
+                  <span class="badge success" id="map-status">Runner assigned</span>
+                </div>
+                <div class="map-surface">
+                  <div class="route-line"></div>
+                  <div class="map-pin pickup-pin"></div>
+                  <div class="map-pin dropoff-pin"></div>
+                  <div class="runner-chip">
+                    <div class="avatar">M</div>
+                    <div>
+                      <strong>Marcus</strong>
+                      <p>4.9 • Top rated runner</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card timeline-card">
+                <div class="mini-heading">
+                  <span>Order timeline</span>
+                  <span id="timeline-eta">ETA 18 min</span>
+                </div>
+                <ol id="timeline-list" class="timeline-list"></ol>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel driver-panel" id="driver-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Runner</p>
+              <h3>Accept errands and complete tasks</h3>
+            </div>
+            <span class="status-pill">Online</span>
+          </div>
+
+          <div class="panel-grid driver-grid">
+            <aside class="runner-rail">
+              <div class="rail-brand">
+                <div class="brand-mark" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <strong>RunIt</strong>
+              </div>
+              <ul class="rail-nav">
+                <li class="active">Tasks</li>
+                <li>Earnings</li>
+                <li>Performance</li>
+                <li>Rewards</li>
+                <li>Settings</li>
+              </ul>
+              <button class="secondary-button wide-button">Go offline</button>
+            </aside>
+
+            <section class="runner-overview">
+              <div class="runner-welcome">
+                <div>
+                  <p class="muted">Good morning,</p>
+                  <h4>Marcus</h4>
+                </div>
+                <div class="status-pill online">Available now</div>
+              </div>
+
+              <div class="stats-row">
+                <article class="driver-stat accent">
+                  <span>Today's earnings</span>
+                  <strong id="earnings-card">$126.75</strong>
+                  <p id="tasks-completed">4 tasks completed</p>
+                </article>
+                <article class="driver-stat">
+                  <span>Rating</span>
+                  <strong>4.9</strong>
+                  <p>Top rated runner</p>
+                </article>
+                <article class="driver-stat">
+                  <span>Bonus</span>
+                  <strong>$18</strong>
+                  <p>Two more tasks to unlock</p>
+                </article>
+              </div>
+
+              <div class="runner-content">
+                <section class="card available-card">
+                  <div class="mini-heading">
+                    <span>Available errands</span>
+                    <span class="badge" id="available-count">3 waiting</span>
+                  </div>
+                  <div id="available-tasks" class="task-list"></div>
+                </section>
+
+                <section class="card route-preview-card">
+                  <div class="mini-heading">
+                    <span>Current route</span>
+                    <span id="route-distance">2.1 mi</span>
+                  </div>
+                  <div class="mini-map">
+                    <div class="route-line"></div>
+                    <div class="map-pin pickup-pin"></div>
+                    <div class="map-pin dropoff-pin"></div>
+                  </div>
+                  <div class="route-metadata">
+                    <strong id="route-task-title">Safeway Grocery</strong>
+                    <p id="route-task-meta">123 Market St. to 289 Dolores St.</p>
+                  </div>
+                </section>
+
+                <section class="card current-task-card">
+                  <div class="mini-heading">
+                    <span>Current task checklist</span>
+                    <span class="badge success" id="driver-stage-badge">Shopping</span>
+                  </div>
+                  <div id="current-task"></div>
+                  <div class="task-actions">
+                    <button class="secondary-button" id="advance-status-button">Advance status</button>
+                    <button class="primary-button" id="complete-task-button">Complete errand</button>
+                  </div>
+                </section>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
