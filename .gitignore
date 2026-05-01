@@ -1,0 +1,12 @@
+.next
+node_modules
+.env.local
+.env*.local
+coverage
+dist
+npm-debug.log*
+.next-dev.out.log
+.next-dev.err.log
+*.tsbuildinfo
+supabase/.temp/
+
